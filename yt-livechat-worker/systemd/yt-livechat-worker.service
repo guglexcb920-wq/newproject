@@ -1,0 +1,18 @@
+[Unit]
+Description=YouTube Live Chat capture worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/yt-livechat-worker
+EnvironmentFile=/opt/yt-livechat-worker/.env
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+User=nobody
+
+[Install]
+WantedBy=multi-user.target
